@@ -5,13 +5,7 @@
         <div class="flex absolute top-0 right-0"><v-btn icon="mdi-close" variant="text" @click="closeDialog" /></div>
         <div class="flex flex-col justify-center align-center w-full h-full">
           <div class="relative">
-            <img :src="CockpitLogo" alt="Cockpit Logo" class="w-64 my-4" />
-            <img
-              v-if="!isElectron()"
-              :src="lite"
-              alt="Cockpit lite"
-              class="absolute w-24 right-4 bottom-5 rotate-[-20deg] my-4"
-            />
+            <img :src="CockpitLogo" alt="Wingxtra Cockpit Logo" class="w-96 my-4" />
           </div>
           <div class="w-[90%] flex justify-between my-6 py-3">
             <div class="w-[45%] flex flex-col text-start">
@@ -20,6 +14,7 @@
                 all types.
               </p>
               <p class="my-3">It was created by Blue Robotics and is entirely open-source.</p>
+              <p class="my-3">Wingxtra Cockpit is Wingxtra Aerospace's build of Cockpit 1.19.0 for FlightOS.</p>
               <p class="mt-1">
                 It currently supports Ardupilot-based vehicles, but has plans to support any generic vehicle, be it
                 communicating MAVLink or not.
@@ -50,6 +45,7 @@
                 Check for updates
               </v-btn>
               <p class="my-3">Created by Blue Robotics</p>
+              <p class="my-3">Built for FlightOS by Wingxtra Aerospace</p>
               <p class="mt-1">Licensed under AGPL-3.0-only or LicenseRef-Cockpit-Custom</p>
             </div>
           </div>
@@ -60,7 +56,7 @@
               icon="mdi-github"
               size="xs"
               target="_blank"
-              href="https://github.com/bluerobotics/cockpit"
+              href="https://github.com/Wingxtra-Aerospace/cockpit"
               @click="openExternalLink('GitHub')"
             />
             <v-btn
@@ -69,8 +65,8 @@
               icon="mdi-web"
               size="xs"
               target="_blank"
-              href="https://bluerobotics.com"
-              @click="openExternalLink('Blue Robotics website')"
+              href="https://wingxtra.com"
+              @click="openExternalLink('Wingxtra Aerospace website')"
             />
             <v-btn
               class="mx-3"
@@ -94,8 +90,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref, watch } from 'vue'
 
-import CockpitLogo from '@/assets/cockpit-logo.avif'
-import lite from '@/assets/lite.avif'
+import CockpitLogo from '@/assets/wingxtra-cockpit-name-logo.svg'
 import InteractionDialog from '@/components/InteractionDialog.vue'
 import { checkForUpdates } from '@/composables/appUpdater'
 import { app_version } from '@/libs/cosmos'

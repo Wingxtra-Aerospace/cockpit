@@ -561,7 +561,7 @@
               <div class="flex-1 my-4"></div>
               <div class="flex flex-col items-start text-sm font-semibold gap-y-1">
                 <div class="flex items-center">
-                  <img src="@/assets/cockpit-logo.avif" class="w-4 h-4 mr-2" alt="Cockpit" />
+                  <img src="@/assets/wingxtra-mark.svg" class="w-4 h-4 mr-2" alt="Cockpit" />
                   <span>Cockpit Action</span>
                 </div>
                 <div class="flex items-center">
@@ -597,7 +597,7 @@
                     <div class="absolute left-3 top-1/2 -translate-y-1/2">
                       <img
                         v-if="action.protocol === JoystickProtocol.CockpitAction"
-                        src="@/assets/cockpit-logo.avif"
+                        src="@/assets/wingxtra-mark.svg"
                         class="w-4 h-4"
                         alt="Cockpit"
                       />

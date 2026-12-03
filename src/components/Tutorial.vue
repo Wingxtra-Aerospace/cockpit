@@ -83,7 +83,7 @@
 import { useStorage } from '@vueuse/core'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-import CockpitLogo from '@/assets/cockpit-logo-minimal.avif'
+import CockpitLogo from '@/assets/wingxtra-mark.svg'
 import { goToBaseView, goToMenuPage, goToSubMenu } from '@/composables/menuRouting'
 import { useSnackbar } from '@/composables/snackbar'
 import { useAppInterfaceStore } from '@/stores/appInterface'

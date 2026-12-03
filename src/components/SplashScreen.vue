@@ -68,18 +68,12 @@
         class="relative flex flex-col w-full h-[80%] rounded-tr-[20px] rounded-tl-[20px] items-center justify-center elevation-7 border-b-[1px] border-[#ffffff33] bg-[#FFFFFF11] px-[8%] py-[2%]"
       >
         <div class="relative h-[55%] -ml-[1vw] z-[9993] object-contain brightness-125">
-          <img :src="cockpitLogoName" class="h-full" alt="Cockpit Logo" />
-          <img
-            v-if="!isElectron()"
-            :src="lite"
-            class="w-[16%] absolute right-[3%] -bottom-[22%] rotate-[-20deg]"
-            alt="Cockpit-lite"
-          />
+          <img :src="cockpitLogoName" class="h-full" alt="Wingxtra Cockpit Logo" />
         </div>
         <img
           class="absolute top-[5%] left-[2%] w-[15%] z-[9993]"
-          :src="blueRoboticsWhiteNameLogo"
-          alt="Blue Robotics Logo"
+          :src="wingxtraAerospaceNameLogo"
+          alt="Wingxtra Aerospace Logo"
         />
       </div>
 
@@ -126,17 +120,16 @@ import { getMonth } from 'date-fns'
 
 import { useAppInterfaceStore } from '@/stores/appInterface'
 
-import blueRoboticsWhiteNameLogo from '../assets/blue-robotics-white-name-logo.avif'
 import blueROV from '../assets/blueROV-front.avif'
 import blueROVXmas from '../assets/blueROV-front-santa-hat.avif'
 import rovSide from '../assets/blueROV-side-dark.avif'
-import cockpitLogoName from '../assets/cockpit-name-logo.avif'
 import fish from '../assets/fish-transparent.avif'
-import lite from '../assets/lite.avif'
 import xmasTree from '../assets/pulling-xmas-tree.gif'
 import splashBackground from '../assets/splash-background.avif'
 import tether from '../assets/tether.avif'
 import tetherXmas from '../assets/tether-xmas.avif'
+import wingxtraAerospaceNameLogo from '../assets/wingxtra-aerospace-name-logo.svg'
+import cockpitLogoName from '../assets/wingxtra-cockpit-name-logo.svg'
 
 const interfaceStore = useAppInterfaceStore()
 const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
@@ -145,8 +138,6 @@ const isDecember = (): boolean => getMonth(new Date()) === 11
 
 import { useFullscreen } from '@vueuse/core'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-
-import { isElectron } from '@/libs/utils'
 
 const randomLightHeartedMessage = ref<string>('')
 let timerId: ReturnType<typeof setTimeout>

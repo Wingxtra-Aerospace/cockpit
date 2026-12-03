@@ -26,7 +26,7 @@ function getVersionLink(version: string, repoUrl: string): string {
  * @returns {AppVersionInfo}
  */
 export function getVersion(): AppVersionInfo {
-  const repoUrl = 'https://github.com/bluerobotics/cockpit'
+  const repoUrl = 'https://github.com/Wingxtra-Aerospace/cockpit'
   const fallback: AppVersionInfo = {
     version: 'unknown',
     date: 'unknown',

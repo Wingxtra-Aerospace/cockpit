@@ -15,24 +15,18 @@ RUN if [ "$TARGETARCH" = "amd64" ]; then \
 
 RUN chmod +x /usr/bin/simple-http-server
 
+ARG VERSION=0.0.0
+LABEL version="${VERSION}"
 LABEL authors='[\
     {\
-        "name": "Rafael Araujo Lehmkuhl",\
-        "email": "rafael@bluerobotics.com"\
-    },\
-    {\
-        "name": "Patrick José Pereira",\
-        "email": "patrick@bluerobotics.com"\
-    },\
-    {\
-        "name": "Arturo Manzoli",\
-        "email": "arturo@bluerobotics.com"\
+        "name": "Wingxtra Aerospace Ltd.",\
+        "email": "hello@wingxtra.com"\
     }\
 ]'
 LABEL company='{\
-        "about": "",\
-        "name": "Blue Robotics",\
-        "email": "support@bluerobotics.com"\
+        "about": "Blue Robotics Cockpit, built for FlightOS by Wingxtra Aerospace",\
+        "name": "Wingxtra Aerospace Ltd.",\
+        "email": "hello@wingxtra.com"\
     }'
 LABEL permissions='{\
   "ExposedPorts": {\
@@ -58,9 +52,13 @@ LABEL tags='[\
         "mission-planning"\
     ]'
 LABEL links='{\
-        "support": "https://discuss.bluerobotics.com/c/bluerobotics-software"\
+        "github": "https://github.com/Wingxtra-Aerospace/cockpit",\
+        "upstream": "https://github.com/bluerobotics/cockpit"\
     }'
-LABEL readme="https://raw.githubusercontent.com/bluerobotics/cockpit/master/README.md"
+LABEL readme="https://raw.githubusercontent.com/Wingxtra-Aerospace/cockpit/wingxtra/1.19/FLIGHTOS.md"
+LABEL org.opencontainers.image.title="Wingxtra Cockpit"
+LABEL org.opencontainers.image.source="https://github.com/Wingxtra-Aerospace/cockpit"
+LABEL org.opencontainers.image.licenses="AGPL-3.0-only OR LicenseRef-Cockpit-Custom"
 
 
 COPY ./dist /cockpit

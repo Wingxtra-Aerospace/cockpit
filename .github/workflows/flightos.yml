@@ -1,0 +1,72 @@
+name: FlightOS extension
+
+on:
+  push:
+    branches: ['wingxtra/**']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flightos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLATFORMS: linux/arm/v7,linux/arm64/v8,linux/amd64
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Version
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then VERSION="${GITHUB_REF_NAME#v}"
+          else VERSION="0.0.0-dev.${GITHUB_SHA::7}"; fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "COCKPIT_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+
+      - name: Build Cockpit
+        run: |
+          yarn install --frozen-lockfile --network-timeout 600000
+          yarn build
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Smoke test
+        run: |
+          docker buildx build --load --platform linux/amd64 \
+            --build-arg VERSION=${{ steps.version.outputs.version }} -t cockpit:test .
+          docker run -d --name cockpit -p 8000:8000 cockpit:test
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ > index.html && break; sleep 1; done
+          grep -q "<title>Wingxtra Cockpit</title>" index.html
+          curl -fsS http://127.0.0.1:8000/register_service | grep -q '"name": "Wingxtra Cockpit"'
+          docker inspect -f '{{ index .Config.Labels "version" }}' cockpit:test | grep -qx "${{ steps.version.outputs.version }}"
+          docker rm -f cockpit
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push
+        run: |
+          docker buildx build --push --platform "$PLATFORMS" \
+            --build-arg VERSION=${{ steps.version.outputs.version }} \
+            -t "ghcr.io/${GITHUB_REPOSITORY,,}:${{ steps.version.outputs.version }}" .

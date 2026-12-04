@@ -39,6 +39,9 @@ LABEL permissions='{\
           "HostPort": ""\
         }\
       ]\
+    },\
+    "RestartPolicy": {\
+      "Name": "unless-stopped"\
     }\
   }\
 }'
